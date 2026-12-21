@@ -63,6 +63,11 @@
     } else {
       ys = uniq(c.map((p) => p[1]));
     }
+    // drop rows the nav bar or the bottom of the window would cut in half (the layer is fixed)
+    const nav = document.querySelector(".framer-1reupu2-container");
+    const navBottom = nav ? nav.getBoundingClientRect().bottom - lr.top : 0;
+    const pad = ARM * 1.8 + 2;                        // a cross's largest half-size (it grows near the cursor)
+    ys = ys.filter((y) => y - pad >= navBottom && y + pad <= innerHeight - lr.top);
     W = lr.width; H = lr.height;
     // a real vector layer: one SVG, one <path> per cross, sharp at any zoom or pixel density
     if (!canvas || !canvas.isConnected) {
