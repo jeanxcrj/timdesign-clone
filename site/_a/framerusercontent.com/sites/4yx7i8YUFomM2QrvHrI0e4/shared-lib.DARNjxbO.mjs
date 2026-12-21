@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.CsN_8e7u.mjs";function t(e,t){return{description:`U Interested?`,favicon:`/_a/framerusercontent.com/assets/vcL4R6oidCalwnxGrc4mG4HeuY.png`,robots:`max-image-preview:large`,title:`Tim's Portfolio`}}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
+//# sourceMappingURL=shared-lib.DARNjxbO.mjs.map
