@@ -30,3 +30,18 @@
   let t = 0;
   mq.addEventListener("change", () => { clearTimeout(t); t = setTimeout(() => location.reload(), 250); });
 })();
+
+// Below 1200px the work cards' hover state switches them to the desktop preview layout,
+// which overflows a narrow screen and blacks out the list. Phones never hover; for a mouse
+// in a narrow window, swallow hover events on the work section before Framer sees them.
+(() => {
+  const narrow = matchMedia("(max-width: 1199.98px)");
+  const block = (e) => {
+    if (!narrow.matches) return;
+    const t = e.target;
+    if (t && t.closest && t.closest("#mainwork")) e.stopPropagation();
+  };
+  for (const type of ["mouseover", "mouseout", "mouseenter", "mouseleave", "pointerover", "pointerout", "pointerenter", "pointerleave"]) {
+    addEventListener(type, block, true);
+  }
+})();
