@@ -99,7 +99,6 @@
       if (mouse) {
         const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
         const f = Math.max(0, 1 - d / reach);             // 1 near the cursor, 0 far away
-        rot = (Math.PI / 4) * f * f * (3 - 2 * f);        // turn into an X as the cursor nears
         len = ARM * (1 + 0.8 * f);
         ink = 0.45 + 0.55 * f;
         if (cell && (p.x === cell.x0 || p.x === cell.x1) && (p.y === cell.y0 || p.y === cell.y1)) {

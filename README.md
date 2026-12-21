@@ -16,5 +16,5 @@ framerusercontent.com / Google Fonts assets, and rewrites their URLs to `/_a/<ho
 Kept in `site/_local/` and added to every page by `inject.mjs` (which `mirror.mjs` runs at the end):
 
 - `home.css`: the hero fills exactly one screen at every size, the headline sits in five equal rows with equal space above and below, and the tagline is ragged right.
-- `hero.js`: centers the headline capitals in their rows (using the font's metrics) and replaces the PNG crosses with a canvas: crosses sit on the row lines, tilt into X's near the cursor, and frame the hovered cell with corner brackets.
+- `hero.js`: centers the headline capitals in their rows (using the font's metrics) and replaces the PNG crosses with a canvas: crosses sit on the row lines, grow and darken near the cursor, and frame the hovered cell with corner brackets.
 - `work-link.js`: the WORK nav link scrolls to the work section (`/#work`).
