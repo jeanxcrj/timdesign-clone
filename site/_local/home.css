@@ -10,3 +10,19 @@
 #mainwork { scroll-margin-top: 48px; }
 /* Tagline (Industrial design … @Carnegie Mellon): ragged right / flush left; block stays at the right edge. */
 .framer-1r9l0ij p.framer-text { --framer-text-alignment: left !important; text-align: left !important; }
+
+/* Headline: five equal rows that fill the hero; each line's capitals sit optically
+   centered in their row (hero.js measures the font and sets --cap-shift), so the space
+   above the first line equals the space below the last. */
+@media (min-width: 1200px) {
+  .framer-r2pmnb { height: 100% !important; }
+  .framer-ni81fz-container { flex: 4 1 0 !important; height: auto !important; display: flex !important; flex-direction: column; }
+  .framer-ni81fz-container > div { flex: 1 1 0 !important; height: auto !important; }
+  .framer-14yz983-container { flex: 1 1 0 !important; height: auto !important; display: flex !important; flex-direction: column; }
+  .framer-ni81fz-container > div > div,
+  .framer-14yz983-container > div { flex: 1 1 0 !important; height: auto !important; align-items: center !important; translate: 0 var(--cap-shift, 0px); }
+}
+
+/* The old 25px PNG crosses are replaced by the live canvas in hero.js. */
+html.live-crosses .framer-9yoopq img { opacity: 0 !important; }
+.live-crosses-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }

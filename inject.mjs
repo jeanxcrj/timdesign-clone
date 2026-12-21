@@ -15,7 +15,7 @@ for await (const file of pages(SITE)) {
   let html = await readFile(file, "utf8");
   html = html.replace(new RegExp(`${MARK}[\\s\\S]*?${MARK}`), "");
   const home = file === join(SITE, "index.html");
-  const tags = (home ? '<link rel="stylesheet" href="/_local/home.css">' : "") +
+  const tags = (home ? '<link rel="stylesheet" href="/_local/home.css"><script src="/_local/hero.js" defer></script>' : "") +
     '<script src="/_local/work-link.js" defer></script>';
   html = html.replace("</head>", `${MARK}${tags}${MARK}</head>`);
   await writeFile(file, html);
