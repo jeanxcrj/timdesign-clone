@@ -1,0 +1,12 @@
+/* Hero fills exactly one screen below the 48px nav, so the work section
+   never peeks in under "Find out" at any viewport size. */
+@media (min-width: 1200px) {
+  .framer-1p9e5pj { height: calc(100vh - 48px) !important; height: calc(100dvh - 48px) !important; }
+}
+/* Tablet/phone: hero is sticky (top 80px) with a 40px bottom pad; work starts 88px below the inner box. */
+@media (max-width: 1199.98px) {
+  .framer-1opee20 { height: calc(100vh - 88px) !important; height: calc(100dvh - 88px) !important; }
+}
+#mainwork { scroll-margin-top: 48px; }
+/* Tagline (Industrial design … @Carnegie Mellon): ragged right / flush left; block stays at the right edge. */
+.framer-1r9l0ij p.framer-text { --framer-text-alignment: left !important; text-align: left !important; }

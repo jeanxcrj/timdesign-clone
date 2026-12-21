@@ -95,3 +95,4 @@ await Promise.all(Array.from({ length: 12 }, worker));
 // workers may have drained while others were still adding; finish leftovers
 while (queue.length) await Promise.all(Array.from({ length: 12 }, worker));
 console.log("done:", pages.length, "pages,", n, "assets");
+await import("./inject.mjs");
