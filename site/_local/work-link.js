@@ -22,3 +22,11 @@
     const t = setInterval(() => { if (go(false) || ++tries > 50) clearInterval(t); }, 100);
   }
 })();
+
+// Framer picks desktop vs. mobile layouts for some sections at load. If the window is
+// resized across the 1200px breakpoint, reload so the right layout is used (scroll is kept).
+(() => {
+  const mq = matchMedia("(min-width: 1200px)");
+  let t = 0;
+  mq.addEventListener("change", () => { clearTimeout(t); t = setTimeout(() => location.reload(), 250); });
+})();

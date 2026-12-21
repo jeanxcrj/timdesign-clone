@@ -17,4 +17,5 @@ Kept in `site/_local/` and added to every page by `inject.mjs` (which `mirror.mj
 
 - `home.css`: the hero fills exactly one screen at every size, the headline sits in five equal rows with equal space above and below, and the tagline is ragged right.
 - `hero.js`: centers the headline capitals in their rows (using the font's metrics) and replaces the PNG crosses with one live SVG (sharp at any zoom): crosses sit on the row lines, grow and darken near the cursor, and frame the hovered cell with corner brackets.
-- `work-link.js`: the WORK nav link scrolls to the work section (`/#work`).
+- `work-link.js`: the WORK nav link scrolls to the work section (`/#work`); the page reloads when the window crosses the 1200px breakpoint so Framer uses the right layout.
+- `site.css`: equal 32px nav side margins (desktop).

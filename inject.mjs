@@ -16,7 +16,7 @@ for await (const file of pages(SITE)) {
   html = html.replace(new RegExp(`${MARK}[\\s\\S]*?${MARK}`), "");
   const home = file === join(SITE, "index.html");
   const tags = (home ? '<link rel="stylesheet" href="/_local/home.css"><script src="/_local/hero.js" defer></script>' : "") +
-    '<script src="/_local/work-link.js" defer></script>';
+    '<link rel="stylesheet" href="/_local/site.css"><script src="/_local/work-link.js" defer></script>';
   html = html.replace("</head>", `${MARK}${tags}${MARK}</head>`);
   await writeFile(file, html);
   console.log("injected", file.slice(SITE.length - 1));

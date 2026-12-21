@@ -1,0 +1,5 @@
+/* Nav (desktop layout only): wider side margins, equal on both sides (was 16px left / 24px right). */
+@media (min-width: 1200px) {
+  .framer-ay2idv { padding-right: 32px !important; }
+  .framer-16q4ajo { padding-left: 32px !important; width: auto !important; }
+}
