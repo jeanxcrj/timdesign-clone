@@ -10,6 +10,8 @@
 #mainwork { scroll-margin-top: 48px; }
 /* Tagline (Industrial design … @Carnegie Mellon): ragged right / flush left; block stays at the right edge. */
 .framer-1r9l0ij p.framer-text { --framer-text-alignment: left !important; text-align: left !important; }
+/* ...and tracked a bit tighter */
+.framer-1r9l0ij .framer-text { --framer-letter-spacing: -0.03em !important; letter-spacing: -0.03em !important; }
 
 /* Headline: five equal rows that fill the hero; each line's capitals sit optically
    centered in their row (hero.js measures the font and sets --cap-shift), so the space

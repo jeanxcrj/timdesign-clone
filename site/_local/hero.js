@@ -70,6 +70,8 @@
       canvas.setAttribute("class", "live-crosses-canvas");
       canvas.setAttribute("aria-hidden", "true");
       canvas.setAttribute("fill", "none");
+      canvas.setAttribute("stroke-linejoin", "miter");
+      canvas.setAttribute("stroke-linecap", "butt");
       canvas.setAttribute("stroke", `rgb(${INK})`);
       layer.prepend(canvas);
     }
@@ -148,13 +150,13 @@
       const L = p.len;
       // a cross is four arms; as b -> 1 the two arms facing away from the cell fold away,
       // leaving an L-shaped bracket whose arms point into the hovered cell
-      let d = "";
-      for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const inward = (ax && ax === p.bx) || (ay && ay === p.by);
-        const s = inward ? 1 : 1 - b;
-        if (s <= 0.01) continue;
-        d += `M${cx} ${cy}L${f2(cx + ax * L * s)} ${f2(cy + ay * L * s)}`;
-      }
+      // draw as two bent polylines (inward pair, outward pair) joined at the centre with a
+      // miter, so a bracket's corner is solid instead of two butt-ended strokes with a notch
+      const tip = (ax, ay, s) => `${f2(cx + ax * L * s)} ${f2(cy + ay * L * s)}`;
+      const hx = p.bx || 1, vy = p.by || 1;            // inward directions (default: right, down)
+      const so = 1 - b;                                // outward arms fold away as b -> 1
+      let d = `M${tip(hx, 0, 1)}L${cx} ${cy}L${tip(0, vy, 1)}`;
+      if (so > 0.01) d += `M${tip(-hx, 0, so)}L${cx} ${cy}L${tip(0, -vy, so)}`;
       p.el.setAttribute("d", d);
       p.el.setAttribute("stroke-opacity", p.ink.toFixed(3));
       p.el.setAttribute("stroke-width", f2(1 + 0.5 * b));
