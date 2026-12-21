@@ -2,12 +2,13 @@
 (() => {
   const HERO = ".framer-1p9e5pj";
   const LAYER = ".framer-9yoopq";
+  const SVG = "http://www.w3.org/2000/svg";
   const desktop = matchMedia("(min-width: 1200px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const ARM = 6;              // half-length of a resting cross arm, px
   const INK = "17,17,17";
 
-  let hero, canvas, ctx, dpr = 1, W = 0, H = 0;
+  let hero, canvas, W = 0, H = 0;   // canvas = the crosses <svg>
   let xs = [], ys = [], crosses = [];
   let mouse = null, raf = 0;
 
@@ -62,21 +63,27 @@
     } else {
       ys = uniq(c.map((p) => p[1]));
     }
-    W = lr.width; H = lr.height; dpr = devicePixelRatio || 1;
+    W = lr.width; H = lr.height;
+    // a real vector layer: one SVG, one <path> per cross, sharp at any zoom or pixel density
     if (!canvas || !canvas.isConnected) {
-      canvas = document.createElement("canvas");
-      canvas.className = "live-crosses-canvas";
+      canvas = document.createElementNS(SVG, "svg");
+      canvas.setAttribute("class", "live-crosses-canvas");
       canvas.setAttribute("aria-hidden", "true");
+      canvas.setAttribute("fill", "none");
+      canvas.setAttribute("stroke", `rgb(${INK})`);
       layer.prepend(canvas);
-      ctx = canvas.getContext("2d");
     }
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const old = new Map(crosses.map((p) => [p.key, p]));
     crosses = [];
+    canvas.replaceChildren();
     for (const y of ys) for (const x of xs) {
       const key = `${Math.round(x)},${Math.round(y)}`;
-      crosses.push(old.get(key) || { key, x, y, rot: 0, len: ARM, ink: 0.45, bx: 0, by: 0, br: 0, vr: 0, vl: 0, vb: 0 });
-      const p = crosses[crosses.length - 1]; p.x = x; p.y = y;
+      const p = old.get(key) || { key, rot: 0, len: ARM, ink: 0.45, bx: 0, by: 0, br: 0, vr: 0, vl: 0, vb: 0 };
+      p.x = x; p.y = y;
+      p.el = document.createElementNS(SVG, "path");
+      canvas.appendChild(p.el);
+      crosses.push(p);
     }
     document.documentElement.classList.add("live-crosses");
     kick();
@@ -133,31 +140,24 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
 
+  const f2 = (n) => Math.round(n * 100) / 100;
   function draw() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = "butt";
     for (const p of crosses) {
-      ctx.save();
-      ctx.translate(Math.round(p.x) + 0.5, Math.round(p.y) + 0.5);
-      ctx.strokeStyle = `rgba(${INK},${p.ink.toFixed(3)})`;
-      ctx.lineWidth = 1 + 0.5 * Math.max(0, p.br);
-      ctx.rotate(p.rot);
+      const cx = Math.round(p.x) + 0.5, cy = Math.round(p.y) + 0.5;   // 1px lines land on whole pixels at 1x
       const b = Math.max(0, Math.min(1, p.br));
       const L = p.len;
-      ctx.beginPath();
       // a cross is four arms; as b -> 1 the two arms facing away from the cell fold away,
       // leaving an L-shaped bracket whose arms point into the hovered cell
-      const arms = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-      for (const [ax, ay] of arms) {
+      let d = "";
+      for (const [ax, ay] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const inward = (ax && ax === p.bx) || (ay && ay === p.by);
-        const s = inward ? 1 + b * 0.0 : 1 - b;
+        const s = inward ? 1 : 1 - b;
         if (s <= 0.01) continue;
-        ctx.moveTo(0, 0);
-        ctx.lineTo(ax * L * s, ay * L * s);
+        d += `M${cx} ${cy}L${f2(cx + ax * L * s)} ${f2(cy + ay * L * s)}`;
       }
-      ctx.stroke();
-      ctx.restore();
+      p.el.setAttribute("d", d);
+      p.el.setAttribute("stroke-opacity", p.ink.toFixed(3));
+      p.el.setAttribute("stroke-width", f2(1 + 0.5 * b));
     }
   }
 
